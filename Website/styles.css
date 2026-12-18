@@ -16,6 +16,7 @@ footer{
 
 #container{
     background-image: url("522.gif");
+    background-size: 100px;
     max-width: 700px;
     margin: 0 auto;
 
@@ -23,6 +24,7 @@ footer{
 
 header{
     background-color: lightpink;
+    text-align: center;
 }
 
 #content{
@@ -34,6 +36,9 @@ header{
 main{
     width:100%;
     background-color: #fcbbdd;
+}
+b {
+    color: #4a6082;
 }
 
 #left, #right{
