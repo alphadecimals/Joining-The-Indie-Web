@@ -1,5 +1,6 @@
 export default {
     async fetch(request, env) {
-        return new Response("Jingle's Corner API is working! ♡");
+        const result = await env.DB.prepare("SELECT * FROM guestbook_entries").all();
+        return Response.json(result.results);
     }
 };
