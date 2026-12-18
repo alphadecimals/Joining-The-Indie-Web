@@ -1,7 +1,21 @@
+:root {
+    --pink: #f59fad;
+    --light-pink: #fcbbdd;
+    --lavender: #e3cade;
+    --cream: #f0ddec;
+    --blue: #4a6082;
+}
+/* Here I am putting a gap between everything by default*/
+*{
+    box-sizing: border-box;
+}
+
+/*Putting my background image in place*/
 body{
     background-image: url("1245.gif");
 }
 
+/*Putting a border around the elements of my page! Aalso maaking a ddefault bacakground colour for it.*/
 #container,
 header,
 #left,
@@ -14,6 +28,7 @@ footer{
 
 }
 
+/*Seperate backgroundd for the maain container.*/
 #container{
     background-image: url("522.gif");
     background-size: 100px;
@@ -27,6 +42,55 @@ header{
     text-align: center;
 }
 
+header h1 {
+    margin: 5px 0;
+    color: white;
+    text-shadow: 2px 2px var(--dark-pink);
+}
+
+header p {
+    margin-bottom: 5px;
+    color: white;
+}
+
+.divider{
+    text-align: center;
+    background-color: #fcd9e8;
+    margin: 10px;
+    color: var(--dark-pink);
+    padding: 8px;
+    font-size: 18px
+}
+
+nav {
+    background-color: var(--lavender);
+    border: 2px solid var(--pink);
+    padding: 10px;
+    margin-top: 10px;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav a {
+    background-color: #fff0f5;
+    border: 2px solid var(--pink);
+    padding: 8px 14px;
+
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+nav a:hover {
+    background-color: var(--pink);
+    color: white;
+}
+
+
 #content{
     display: flex;
     margin-top: 10px;
@@ -34,7 +98,8 @@ header{
 }
 
 main{
-    width:100%;
+    flex: 1;
+    min-width: 0;
     background-color: #fcbbdd;
 }
 b {
@@ -55,10 +120,16 @@ b {
     background-color: #e3cade;
 }
 
+footer{
+    text-align: center;
+}
+
+/*Sorting out mobile support*/
 @media only screen and (max-width: 600px){
     #content{
         flex-wrap: wrap;
         flex-direction: column;
+        gap: 10px;
         margin: 0;
     }
     #left,#right{
