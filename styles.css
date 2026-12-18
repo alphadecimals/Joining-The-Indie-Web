@@ -74,9 +74,12 @@ nav {
     gap: 10px;
 }
 
+
+
 nav a {
     background-color: #fff0f5;
     border: 2px solid var(--pink);
+    border-radius: 20px;
     padding: 8px 14px;
 
     color: var(--blue);
@@ -124,6 +127,106 @@ footer{
     text-align: center;
 }
 
+.scrapbook-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background-color: var(--light-pink);
+    border: 2px solid var(--pink);
+    padding: 5px;
+    border-radius: 8px;
+    width: 100%;
+    min-width: 0;
+    
+}
+
+.scrapbook-item{
+    text-align: center;
+    min-width: 0;
+    max-width: 100%;
+    background-color: var(--light-pink);
+    border: 2px solid var(--pink);
+    padding: 5px;
+    border-radius: 8px;
+    box-shadow: 2px 2px 4px var(--pink);
+    transition: transform 0.2s ease;
+}
+
+.scrapbook-item img{
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+}
+
+.scrapbook-item:hover {
+    transform: scale(1.03);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.journal-entry{
+    background-color: var(--cream);
+    border: 2px solid var(--pink);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.entry-date{
+    font-size: 12px;
+    color: var(--blue);
+    font-style: italic;
+}
+
+.guestbook-label {
+    display: block;
+}
+
+.guestbook-entry {
+    background-color: var(--cream);
+    border: 2px solid var(--pink);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 10px;
+}
+.guestbook-entry h3 {
+    color: var(--blue);
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+.guestbook-entry small {
+    display: block;
+    color: var(--blue);
+    font-size: 11px;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+#guestbook-form {
+    background-color: var(--cream);
+    border: 2px solid var(--pink);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+#guestbook-form input,
+#guestbook-form textarea {
+    min-height: 100px;
+    resize: vertical;
+    width: 100%;
+    padding: 8px;
+    border: 2px solid var(--pink);
+    border-radius: 6px;
+    background-color: white;
+    font-family: inherit;
+    margin: 5px 0 12px;
+}
+
 /*Sorting out mobile support*/
 @media only screen and (max-width: 600px){
     #content{
@@ -140,5 +243,8 @@ footer{
 
     main{
         box-sizing: border-box;
+    }
+    .scrapbook-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }

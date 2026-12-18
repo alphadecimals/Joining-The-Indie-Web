@@ -14,10 +14,11 @@
         <header>
             <h1>Welcome  to Jingle's Corner of the Interweb!! :3</h1>
             <nav>
-                <a href="index.html">home</a>
-                <a href="blog.html">journal</a>
-                <a href="scrapbook.html">scrapbook</a>
-                <a href="projects.html">portfolio</a>
+                <a href="/index.html">home</a>
+                <a href="/blog.html">journal</a>
+                <a href="/scrapbook.html">scrapbook</a>
+                <a href="/projects.html">portfolio</a>
+                <a href="/guestbook.html">guestbook</a>
             </nav>
         </header>
         <div class="divider">
@@ -51,8 +52,22 @@
                     <h2>♡ My Guestbook ♡</h2>
                     <p>Welcome to my little guestbook! Leave a message hehe :3</p>
                     </section>
-                    
+
+                    <form id="guestbook-form">
+                    <label class="guestbook-label", for="guest-name">Your name:</label>
+                    <input type="text", id="guest-name", name="guest-name">
+                    <label class="guestbook-label", for="guest-message">Your message:</label>
+                    <textarea id="guest-message" name="guest-message" maxlength="300"></textarea>
+                    <p id="character-count">0 / 300 characters</p>
+                    <button type="submit">Sign Guestbook ♡</button>
+                    </form>
+
+                    <div id="guestbook-entries">
+
+</div>
                 </main>
+
+                
 
            <aside id="right">
             <h2>♡Status</h2>
@@ -83,6 +98,7 @@
         </div>
         <footer>made with ♡ by Jingles</footer>
     </div>
+    <script src="/app.js"></script>
 </body>
 
 </html>
