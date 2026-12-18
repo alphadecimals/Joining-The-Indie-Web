@@ -5,6 +5,13 @@
   "compatibility_date": "2026-12-18",
   "assets": {
     "directory": ".",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "d1_databases": [
+  {
+    "binding": "DB",
+    "database_name": "jingles-guestbook",
+    "database_id": "cbecfbb5-6424-47dc-b864-75b6d1997d5d"
+  }
+]
   }
 }
