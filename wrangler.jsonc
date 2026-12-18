@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "jingles-corner",
+  "name": "joining-the-indie-web",
   "main": "src/index.js",
   "compatibility_date": "2026-12-18",
   "assets": {
