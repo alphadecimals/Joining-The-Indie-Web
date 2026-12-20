@@ -55,7 +55,7 @@ function displayEntry(entryData) {
     name.textContent = entryData.name;
     entry.appendChild(name);
     const date = document.createElement("small");
-    date.textContent = entryData.date;
+    date.textContent = entryData.created_at;
     entry.appendChild(date);
     const message = document.createElement("p");
     message.textContent = entryData.message;

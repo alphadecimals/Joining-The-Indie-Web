@@ -3,6 +3,10 @@ export default {
         const url = new URL(request.url);
 
         if (url.pathname === "/api/entries") {
+            if (request.method === "POST"){
+                const dat = await request.json();
+                await env.DB.prepare("INSERT INTO guestbook_entries (name, message) VALUES (?, ?)").bind(data.name, data.message).run();
+            }
             const result = await env.DB.prepare(
                 "SELECT * FROM guestbook_entries ORDER BY id DESC"
             ).all();
