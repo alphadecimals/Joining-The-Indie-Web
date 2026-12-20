@@ -1,7 +1,15 @@
 export default {
     async fetch(request, env) {
-        const result = await env.DB.prepare("SELECT COUNT(*) AS total FROM guestbook_entries").first();
+        const url = new URL(request.url);
 
-        return Response.json(result);
+        if (url.pathname === "/api/entries") {
+            const result = await env.DB.prepare(
+                "SELECT * FROM guestbook_entries ORDER BY id DESC"
+            ).all();
+
+            return Response.json(result.results);
+        }
+
+        return env.ASSETS.fetch(request);
     }
 };
