@@ -22,7 +22,7 @@ form.addEventListener("input",function(){
 
 })
 
-form.addEventListener("submit",function(event){
+form.addEventListener("submit",async function(event){
     event.preventDefault();
     if (nameImput.value.trim() === "" || messageInput.value.trim() === "") {
         alert("Please enter your name and a message! ♡");
@@ -35,15 +35,19 @@ form.addEventListener("submit",function(event){
 
     const newEntry = {
         name: nameImput.value,
-        message: messageInput.value,
-        date: new Date().toLocaleDateString()
+        message: messageInput.value
     };
-
-    savedEntries.push(newEntry);
-    localStorage.setItem("guestbookEntries", JSON.stringify(savedEntries));
-
-    displayEntry(newEntry);
-
+    const response = await fetch("/api/entries", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(newEntry)
+    });
+    if (!response.ok) {
+        alert("Something went wrong. Please try again! ♡");
+    return;
+}
+    guestbookEntries.innerHTML = "";
+    await loadEntries();
     form.reset();
     characterCount.textContent = "0 / 300 characters";
 })
@@ -62,7 +66,3 @@ function displayEntry(entryData) {
     entry.appendChild(message);
     guestbookEntries.appendChild(entry);
 }
-
-
-
-console.log(savedEntries);
