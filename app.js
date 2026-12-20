@@ -4,8 +4,12 @@ const messageInput = document.getElementById("guest-message");
 const nameImput = document.getElementById("guest-name");
 const guestbookEntries = document.getElementById("guestbook-entries");
 const characterCount = document.getElementById("character-count");
-let savedEntries = JSON.parse(localStorage.getItem("guestbookEntries")) || [];
-savedEntries.forEach(displayEntry);
+async function loadEntries() {
+    const response = await fetch("/api/entries");
+    const entries = await response.json();
+
+    entries.forEach(displayEntry);}
+loadEntries();
 console.log(form);
 
 form.addEventListener("input",function(){
