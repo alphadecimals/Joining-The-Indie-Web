@@ -17,6 +17,15 @@ export default {
                 });
             }
             if (request.method === "POST"){
+                const { success } = await env.GUESTBOOK_LIMITER.limit({
+                    key: "guestbook-submissions"
+                });
+
+                if (!success) {
+                    return new Response("Too many submissions. Please try again later.", {
+                        status: 429
+                    });
+                }
                 const contentLength = Number(request.headers.get("Content-Length"));
                 if (contentLength > 5000) {
                     return Response.json(

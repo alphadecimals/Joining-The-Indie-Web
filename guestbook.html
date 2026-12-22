@@ -7,6 +7,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guestbook | Jingle's Corner :3</title>
     <link rel="stylesheet" href="/styles.css">
+    <script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+    ></script>
 </head>
 
 <body>
@@ -59,6 +64,10 @@
                     <input type="text", id="guest-name", name="guest-name">
                     <label class="guestbook-label", for="guest-message">Your message:</label>
                     <textarea id="guest-message" name="guest-message" maxlength="300"></textarea>
+                    <div
+                        class="cf-turnstile"
+                        data-sitekey="0x4AAAAAAG87v4di41p6xI1p"
+                    ></div>
                     <p id="character-count">0 / 300 characters</p>
                     <button type="submit">Sign Guestbook ♡</button>
                     </form>
