@@ -26,8 +26,9 @@ export default {
                         status: 429
                     });
                 }
-                const contentLength = Number(request.headers.get("Content-Length"));
-                if (contentLength > 5000) {
+                const contentLength = request.headers.get("Content-Length");
+
+                if (contentLength !== null && (!Number.isFinite(Number(contentLength)) || Number(contentLength) > 5000)) {
                     return Response.json(
                         { error: "Request is too large." },
                         { status: 413 }
@@ -48,6 +49,15 @@ export default {
                         { status: 400 }
                     );
                 }
+                if (typeof data !== "object" || data === null || Array.isArray(data)) {
+                    return Response.json(
+                        { error: "Invalid request data." },
+                        { status: 400 }
+                    );
+                }
+
+                
+
                 if (typeof data.name !== "string" || typeof data.message !== "string") {
                     return Response.json(
                         { error: "Name and message must be text." },
@@ -66,6 +76,58 @@ export default {
                         { status: 400 }
                     );
                 }
+                if (typeof data.turnstileToken !== "string" || !data.turnstileToken) {
+                    return Response.json(
+                        { error: "Security verification is required." },
+                        { status: 400 }
+                    );
+                }
+                if (!env.TURNSTILE_SECRET) {
+                    return Response.json(
+                        { error: "Security verification is not configured." },
+                        { status: 500 }
+                    );
+                }
+                try{
+                    const verificationResponse = await fetch(
+                    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            secret: env.TURNSTILE_SECRET,
+                            response: data.turnstileToken
+                        })
+                    }
+                );
+                
+                if (!verificationResponse.ok) {
+                    throw new Error("Turnstile service returned an error.");
+                }
+
+                    const verificationResult = await verificationResponse.json();
+                    if (!verificationResult.success) {
+                        return Response.json(
+                            { error: "Security verification failed. Please try again." },
+                            { status: 403 }
+                        );
+                    }
+
+                    if (verificationResult.hostname !== "alphadecimals.uk") {
+                        return Response.json(
+                            { error: "Invalid verification hostname." },
+                            { status: 403 }
+                        );
+                    }
+                } catch {
+                    return Response.json(
+                        { error: "Security verification service is unavailable. Please try again later." },
+                        { status: 503 }
+                    );
+                }
+
                 await env.DB.prepare("INSERT INTO guestbook_entries (name, message) VALUES (?, ?)").bind(data.name.trim(), data.message.trim()).run();
                 return addSecurityHeaders(Response.json({ success: true }));
             }
