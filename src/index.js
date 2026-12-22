@@ -170,5 +170,5 @@ export default {
 
     const response = await env.ASSETS.fetch(request);
     return addSecurityHeaders(response);
-}
+    }
 };
